@@ -1,0 +1,22 @@
+{
+  "name": "คำศัพท์ของฉัน - Flashcards",
+  "short_name": "แฟลชการ์ด",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f5f4ff",
+  "theme_color": "#6d5dfc",
+  "description": "แฟลชการ์ดคำศัพท์ ใช้ได้ทั้งออนไลน์และออฟไลน์",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

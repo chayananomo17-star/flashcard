@@ -1,0 +1,15 @@
+const $=id=>document.getElementById(id);
+const seed=[{w:"Hello",m:"สวัสดี",e:"Hello, how are you?",known:false},{w:"Beautiful",m:"สวยงาม",e:"What a beautiful day!",known:false},{w:"Learn",m:"เรียนรู้",e:"I learn English every day.",known:false},{w:"Improve",m:"พัฒนาให้ดีขึ้น",e:"I want to improve my vocabulary.",known:false},{w:"Remember",m:"จดจำ",e:"I remember this word.",known:false}];
+let words=JSON.parse(localStorage.getItem("vocab-cards")||"null")||seed,idx=0,revealed=false;
+function save(){localStorage.setItem("vocab-cards",JSON.stringify(words))}
+function filtered(){let q=$("search").value.toLowerCase(),f=$("filter").value;return words.filter(x=>(x.w+" "+x.m+" "+x.e).toLowerCase().includes(q)&&(f==="all"||!x.known))}
+function render(){let a=filtered();if(idx>=a.length)idx=0;let x=a[idx];$("front").textContent=x?x.w:"ยังไม่มีคำศัพท์";$("back").textContent=x?x.m:"";$("back").hidden=!revealed;$("hint").textContent=revealed?(x?.e||"คำแปล"):"แตะการ์ดเพื่อดูคำแปล";$("progress").textContent=a.length?`การ์ด ${idx+1}/${a.length} • ทั้งหมด ${words.length} คำ`:"ไม่มีคำศัพท์ที่ตรงกับการค้นหา";$("list").innerHTML=words.map((x,i)=>`<div class="item"><span><b>${escapeHtml(x.w)}</b><br><small>${escapeHtml(x.m)}</small></span><button class="danger" data-del="${i}">ลบ</button></div>`).join("");$("list").querySelectorAll("[data-del]").forEach(b=>b.onclick=()=>{words.splice(+b.dataset.del,1);save();render()})}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function flip(){revealed=!revealed;render()}
+$("flash").onclick=flip;$("flip").onclick=flip;$("next").onclick=()=>{idx++;revealed=false;render()};$("prev").onclick=()=>{idx=Math.max(0,idx-1);revealed=false;render()};
+$("known").onclick=()=>{let x=filtered()[idx];if(x){x.known=true;save();revealed=false;render()}};$("again").onclick=()=>{let x=filtered()[idx];if(x){x.known=false;save();idx++;revealed=false;render()}};
+$("search").oninput=()=>{idx=0;render()};$("filter").onchange=()=>{idx=0;render()};
+$("form").onsubmit=e=>{e.preventDefault();words.unshift({w:$("word").value.trim(),m:$("meaning").value.trim(),e:$("example").value.trim(),known:false});save();e.target.reset();idx=0;render()};
+$("export").onclick=()=>{let b=new Blob([JSON.stringify(words,null,2)],{type:"application/json"}),a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="my-vocabulary.json";a.click();URL.revokeObjectURL(a.href)};
+$("import").onchange=e=>{let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{let d=JSON.parse(r.result);if(Array.isArray(d)&&d.every(x=>x.w&&x.m)){words=d;save();render()}else alert("รูปแบบไฟล์ไม่ถูกต้อง")}catch{alert("อ่านไฟล์ไม่สำเร็จ")}};r.readAsText(f)};
+if("serviceWorker" in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));render();

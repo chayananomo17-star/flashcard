@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#6d5dfc"><link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png"><title>คำศัพท์ของฉัน</title>
+<style>
+:root{--p:#6d5dfc;--bg:#f5f4ff;--ink:#24223a;--card:#fff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink)}
+header{background:linear-gradient(135deg,#6d5dfc,#9a7bff);color:white;padding:24px 20px 30px;border-radius:0 0 24px 24px}
+header h1{margin:0;font-size:25px}header p{margin:6px 0 0;opacity:.9}
+main{max-width:650px;margin:auto;padding:18px}
+.row{display:flex;gap:8px;flex-wrap:wrap}.row input{flex:1;min-width:120px}
+input,select,button{font:inherit;border-radius:12px;border:1px solid #dedbf7;padding:12px;background:white}
+button{border:0;background:var(--p);color:white;font-weight:650;cursor:pointer}button.secondary{background:#e9e6ff;color:#5144c8}button.danger{background:#ffe8ec;color:#b52b4b}
+.card{margin:18px 0;background:var(--card);border-radius:22px;padding:25px;box-shadow:0 8px 28px #33247712;text-align:center;min-height:210px;display:flex;flex-direction:column;justify-content:center;cursor:pointer}
+.small{color:#777;font-size:13px}.word{font-size:30px;font-weight:750;margin:8px}.meaning{font-size:22px;color:#5d51d5}.list{display:grid;gap:8px;margin-top:12px}.item{display:flex;justify-content:space-between;align-items:center;gap:10px;background:white;border-radius:14px;padding:12px}.item span{overflow-wrap:anywhere}.item button{padding:8px 10px}
+h2{font-size:18px;margin-top:24px}#form{display:grid;gap:8px}.actions{display:flex;justify-content:center;gap:8px;flex-wrap:wrap}.status{font-size:12px;color:#68627f;margin-top:10px}
+</style></head>
+<body>
+<header><h1>📚 คำศัพท์ของฉัน</h1><p>เรียนรู้ทีละคำ • ใช้ได้แม้ไม่มีอินเทอร์เน็ต</p></header>
+<main>
+<div class="row"><input id="search" placeholder="ค้นหาคำศัพท์…"><select id="filter"><option value="all">คำศัพท์ทั้งหมด</option><option value="due">คำที่ต้องทบทวน</option></select></div>
+<div class="card" id="flash" tabindex="0" aria-label="แตะเพื่อพลิกการ์ด"><div class="small" id="hint">แตะการ์ดเพื่อดูคำแปล</div><div class="word" id="front">Hello</div><div class="meaning" id="back" hidden>สวัสดี</div></div>
+<div class="actions"><button class="secondary" id="prev">← ก่อนหน้า</button><button id="flip">พลิกการ์ด</button><button class="secondary" id="next">ถัดไป →</button></div>
+<div class="actions" style="margin-top:10px"><button class="secondary" id="known">✓ จำได้</button><button class="secondary" id="again">↻ ทบทวนอีก</button></div>
+<p class="status" id="progress"></p>
+<h2>เพิ่มคำศัพท์</h2><form id="form"><input id="word" placeholder="คำศัพท์ / วลี" required><input id="meaning" placeholder="คำแปลหรือความหมาย" required><input id="example" placeholder="ตัวอย่างประโยค (ไม่บังคับ)"><button>＋ เพิ่มคำศัพท์</button></form>
+<h2>รายการคำศัพท์</h2><div class="list" id="list"></div>
+<div class="actions" style="margin-top:14px"><button class="secondary" id="export">ส่งออกสำรองข้อมูล</button><label class="secondary" style="padding:12px;border-radius:12px;cursor:pointer">นำเข้าข้อมูล<input type="file" id="import" accept=".json" hidden></label></div>
+<p class="status">ข้อมูลเก็บไว้ในอุปกรณ์ของคุณ • ส่งออก JSON เพื่อสำรองหรือย้ายเครื่อง</p>
+</main>
+<script src="app.js"></script></body></html>
